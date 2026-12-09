@@ -1,9 +1,9 @@
 import styles from './FormularioProductos.module.css';
 
-export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, enviando = false, inputKey = 0 }) {
+export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, modoEdicion = false, cancelarEdicion, enviando = false, inputKey = 0 }) {
     return (
         <form className={styles.formulario} onSubmit={manejarEnvio}>
-            <h2 className={styles.titulo}>Agregar Nuevo Producto</h2>
+            <h2 className={styles.titulo}>{modoEdicion ? 'Editar Producto' : 'Agregar Nuevo Producto'}</h2>
 
             <div className={styles.campo}>
                 <label htmlFor="nombre" className={styles.etiqueta}>Nombre del Producto</label>
@@ -75,11 +75,22 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                     name="imagen"
                     onChange={manejarCambioImagen}
                 />
+                {modoEdicion && datosForm.imagen && (
+                    <div className={styles.imagenActual}>
+                        <p>Imagen actual:</p>
+                        <img src={datosForm.imagen} alt="Vista previa" width={100} />
+                    </div>
+                )}
             </div>
 
             <button type="submit" className={styles.boton} disabled={enviando}>
-                {enviando ? "Guardando..." : "Guardar Producto"}
+                {enviando ? "Guardando..." : modoEdicion ? "Actualizar Producto" : "Guardar Producto"}
             </button>
+            {modoEdicion && (
+                <button type="button" className={styles.cancelar} onClick={cancelarEdicion}>
+                    Cancelar Edición
+                </button>
+            )}
         </form>
     );
 }

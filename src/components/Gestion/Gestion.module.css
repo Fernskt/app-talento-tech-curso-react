@@ -84,3 +84,23 @@
 		flex-wrap: wrap;
 	}
 }
+
+.editar {
+	padding: 0.5rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	color: var(--text-h);
+	background-color: var(--accent);
+	border: 0;
+	border-radius: 0.5rem;
+	cursor: pointer;
+}
+
+.editar:hover {
+	background-color: var(--accent-hover);
+}
+
+.editando {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 2px var(--accent-border);
+}

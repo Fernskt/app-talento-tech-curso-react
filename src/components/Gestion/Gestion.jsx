@@ -9,6 +9,7 @@ const Gestion = () => {
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
+    const [productoAEditar, setProductoAEditar] = useState(null);
 
     useEffect(() => {
         let activo = true;
@@ -28,9 +29,25 @@ const Gestion = () => {
         };
     }, []);
 
-    const handleGuardado = async (id) => {
+    const handleGuardado = async (id, modo) => {
         const snap = await getDoc(doc(db, COLECCION_PRODUCTOS, id));
-        if (snap.exists()) setProductos((prev) => [mapearProducto(snap), ...prev]);
+        if (!snap.exists()) return;
+        const actualizado = mapearProducto(snap);
+        if (modo === "edicion") {
+            setProductos((prev) => prev.map((prod) => (prod.id === id ? actualizado : prod)));
+            setProductoAEditar(null);
+        } else {
+            setProductos((prev) => [actualizado, ...prev]);
+        }
+    };
+
+    const handleEditClick = (producto) => {
+        setProductoAEditar(producto);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const cancelarEdicion = () => {
+        setProductoAEditar(null);
     };
 
     const handleDelete = async (id) => {
@@ -39,6 +56,7 @@ const Gestion = () => {
         try {
             await deleteDoc(doc(db, COLECCION_PRODUCTOS, id));
             setProductos((prev) => prev.filter((prod) => prod.id !== id));
+            if (productoAEditar?.id === id) setProductoAEditar(null);
             alert("Producto eliminado.");
         } catch (e) {
             console.error(e);
@@ -49,19 +67,26 @@ const Gestion = () => {
     return (
         <section className={styles.gestion}>
             <h2 className={styles.titulo}>Gestión de Productos</h2>
-            <FormularioContainer onGuardado={handleGuardado} />
+            <FormularioContainer
+                productoAEditar={productoAEditar}
+                onGuardado={handleGuardado}
+                onCancelar={cancelarEdicion}
+            />
 
             <h3 className={styles.subtitulo}>Lista de Productos ({productos.length})</h3>
             {cargando && <p>Cargando productos...</p>}
             {error && <p>Error al cargar los productos.</p>}
             <ul className={styles.lista}>
                 {productos.map((prod) => (
-                    <li key={prod.id} className={styles.item}>
+                    <li key={prod.id} className={`${styles.item} ${productoAEditar?.id === prod.id ? styles.editando : ""}`}>
                         <img src={prod.imagen} alt={prod.nombre} className={styles.imagen} />
                         <div className={styles.info}>
                             <span className={styles.nombre}>{prod.nombre}</span>
                             <span className={styles.detalle}>{prod.marca} · {prod.precio} · {prod.estado}</span>
                         </div>
+                        <button type="button" className={styles.editar} onClick={() => handleEditClick(prod)}>
+                            Editar
+                        </button>
                         <button type="button" className={styles.eliminar} onClick={() => handleDelete(prod.id)}>
                             Eliminar
                         </button>

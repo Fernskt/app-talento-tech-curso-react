@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { useState, useEffect } from "react";
+import { collection, addDoc, updateDoc, doc, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase/config";
 import { COLECCION_PRODUCTOS } from "../firebase/productos";
-import { formatearPrecio } from "../context/parsearPrecio";
+import { formatearPrecio, parsearPrecio } from "../context/parsearPrecio";
 import { FormularioProducto } from "./FormularioProductos/FormularioProductos";
 
 const estadoInicial = {
@@ -10,13 +10,31 @@ const estadoInicial = {
     marca: "",
     precio: "",
     estado: "Disponible",
+    imagen: "",
 };
 
-export function FormularioContainer({ onGuardado }) {
+const datosDesdeProducto = (producto) => ({
+    nombre: producto.nombre ?? "",
+    marca: producto.marca ?? "",
+    precio: String(parsearPrecio(producto.precio) || ""),
+    estado: producto.estado ?? "Disponible",
+    imagen: producto.imagen ?? "",
+});
+
+export function FormularioContainer({ productoAEditar, onGuardado, onCancelar }) {
     const [datosForm, setDatosForm] = useState(estadoInicial);
     const [imagenFile, setImagenFile] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [inputKey, setInputKey] = useState(0);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDatosForm(productoAEditar ? datosDesdeProducto(productoAEditar) : estadoInicial);
+            setImagenFile(null);
+            setInputKey((k) => k + 1);
+        }, 0);
+        return () => clearTimeout(timer);
+    }, [productoAEditar]);
 
     const manejarCambio = (e) => {
         const { name, value } = e.target;
@@ -43,36 +61,48 @@ export function FormularioContainer({ onGuardado }) {
         e.preventDefault();
 
         const precio = Number(datosForm.precio);
-        if (!Number.isFinite(precio) || precio < 0) {
-            alert("El precio no puede ser negativo.");
+        if (datosForm.nombre.trim() === "" || !Number.isFinite(precio) || precio <= 0) {
+            alert("Por favor, complete el nombre y asegúrese de que el precio sea un número mayor a cero.");
             return;
         }
-        if (!imagenFile) {
+        if (!productoAEditar && !imagenFile) {
             alert("Por favor, selecciona una imagen antes de enviar el formulario.");
             return;
         }
 
         setEnviando(true);
         try {
-            const url = await subirImagen();
-            const nuevoProducto = {
-                id: Date.now(),
+            const datos = {
                 name: datosForm.nombre.trim(),
                 brand: datosForm.marca.trim(),
                 price: formatearPrecio(precio),
                 status: datosForm.estado,
-                image: url,
-                perfume_img: url,
-                active: true,
-                featured: false,
-                created_at: serverTimestamp(),
                 updated_at: serverTimestamp(),
             };
-            const ref = await addDoc(collection(db, COLECCION_PRODUCTOS), nuevoProducto);
-            setDatosForm(estadoInicial);
-            setImagenFile(null);
-            setInputKey((k) => k + 1);
-            onGuardado?.(ref.id);
+            if (imagenFile) {
+                const url = await subirImagen();
+                datos.image = url;
+                datos.perfume_img = url;
+            }
+
+            if (productoAEditar) {
+                await updateDoc(doc(db, COLECCION_PRODUCTOS, productoAEditar.id), datos);
+                alert("Producto actualizado con éxito.");
+                onGuardado?.(productoAEditar.id, "edicion");
+            } else {
+                const ref = await addDoc(collection(db, COLECCION_PRODUCTOS), {
+                    ...datos,
+                    id: Date.now(),
+                    active: true,
+                    featured: false,
+                    created_at: serverTimestamp(),
+                });
+                alert("Producto guardado con éxito.");
+                setDatosForm(estadoInicial);
+                setImagenFile(null);
+                setInputKey((k) => k + 1);
+                onGuardado?.(ref.id, "alta");
+            }
         } catch (error) {
             console.error("Error en el proceso de envío:", error);
             alert("Hubo un error al guardar el producto. Por favor, intentá de nuevo.");
@@ -87,6 +117,8 @@ export function FormularioContainer({ onGuardado }) {
             manejarCambio={manejarCambio}
             manejarEnvio={manejarEnvio}
             manejarCambioImagen={manejarCambioImagen}
+            modoEdicion={!!productoAEditar}
+            cancelarEdicion={onCancelar}
             enviando={enviando}
             inputKey={inputKey}
         />
