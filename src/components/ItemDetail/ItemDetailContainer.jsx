@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { FaArrowLeft, FaCartPlus } from "react-icons/fa";
 import { useCart } from "../../context/useCart";
 import { parsearPrecio } from "../../context/parsearPrecio";
 import { useProducto } from "../../hooks/useProducto";
@@ -49,7 +51,14 @@ export function ItemDetailContainer() {
 
     return (
         <section className={styles.pagina}>
-            <Link to="/productos" className={styles.volver}>← Volver a productos</Link>
+            <Helmet>
+                <title>{`TalentoTech | ${producto.nombre}`}</title>
+                <meta
+                    name="description"
+                    content={`Detalles y precio del producto ${producto.nombre}${producto.marca ? ` de ${producto.marca}` : ""}. ${producto.precio}.`}
+                />
+            </Helmet>
+            <Link to="/productos" className={styles.volver}><FaArrowLeft aria-hidden="true" /> Volver a productos</Link>
 
             <article className={styles.detalle}>
                 <div className={styles.imagenWrap}>
@@ -111,7 +120,7 @@ export function ItemDetailContainer() {
                         onClick={handleAgregar}
                         disabled={sinStock || sinPrecio}
                     >
-                        {sinStock ? "Sin stock" : sinPrecio ? "Precio a consultar" : "Agregar al carrito"}
+                        {sinStock ? "Sin stock" : sinPrecio ? "Precio a consultar" : (<><FaCartPlus aria-hidden="true" /> Agregar al carrito</>)}
                     </button>
 
                     {agregado && (

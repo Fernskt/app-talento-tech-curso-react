@@ -3,18 +3,23 @@ import { Layout } from './components/Layout/Layout';
 import { ItemListContainer } from './components/ItemListContainer';
 import { ItemDetailContainer } from './components/ItemDetail/ItemDetailContainer';
 import { Carrito } from './components/Carrito/Carrito';
-import Gestion from './components/Gestion/Gestion';
-import GestionCupones from './components/GestionCupones/GestionCupones';
 import Login from './components/Login/Login';
 import Registro from './components/Registro/Registro';
 import Perfil from './components/Perfil/Perfil';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { SearchProvider } from './context/SearchProvider';
 import PaginaInicio from './components/PaginaInicio';
+
+const Gestion = lazy(() => import('./components/Gestion/Gestion'));
+const GestionCupones = lazy(() => import('./components/GestionCupones/GestionCupones'));
 
 function App() {
 
   return (
+    <SearchProvider>
+    <Suspense fallback={<p>Cargando...</p>}>
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<PaginaInicio />} />
@@ -52,6 +57,8 @@ function App() {
         />
       </Route>
     </Routes>
+    </Suspense>
+    </SearchProvider>
   );
 }
 export default App;

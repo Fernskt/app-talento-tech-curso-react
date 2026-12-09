@@ -3,6 +3,8 @@ import { collection, getDocs, deleteDoc, doc, getDoc, orderBy, query } from "fir
 import { db } from "../../firebase/config";
 import { COLECCION_PRODUCTOS, mapearProducto } from "../../firebase/productos";
 import { FormularioContainer } from "../FormularioContainer";
+import { FaEdit, FaTrash } from "react-icons/fa";
+import { BotonEditar, BotonEliminar } from "../Botones/BotonesAccion";
 import styles from "./Gestion.module.css";
 
 const Gestion = () => {
@@ -84,12 +86,12 @@ const Gestion = () => {
                             <span className={styles.nombre}>{prod.nombre}</span>
                             <span className={styles.detalle}>{prod.marca} · {prod.precio} · {prod.estado}</span>
                         </div>
-                        <button type="button" className={styles.editar} onClick={() => handleEditClick(prod)}>
-                            Editar
-                        </button>
-                        <button type="button" className={styles.eliminar} onClick={() => handleDelete(prod.id)}>
-                            Eliminar
-                        </button>
+                        <BotonEditar type="button" onClick={() => handleEditClick(prod)}>
+                            <FaEdit aria-hidden="true" /> Editar
+                        </BotonEditar>
+                        <BotonEliminar type="button" onClick={() => handleDelete(prod.id)}>
+                            <FaTrash aria-hidden="true" /> Eliminar
+                        </BotonEliminar>
                     </li>
                 ))}
             </ul>

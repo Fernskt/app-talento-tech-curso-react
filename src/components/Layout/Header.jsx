@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styles from './Header.module.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { CartWidget } from '../CartWidget/CartWidget';
+import { FaSignInAlt, FaSignOutAlt } from 'react-icons/fa';
 import { useAuth } from '../../context/useAuth';
 
 const Header = () => {
@@ -72,11 +73,11 @@ const Header = () => {
 				)}
 				{user ? (
 					<button type="button" className={styles.loginButton} onClick={handleLogout}>
-						Cerrar Sesión
+						<FaSignOutAlt aria-hidden="true" /> Cerrar Sesión
 					</button>
 				) : (
 					<Link to="/login" className={styles.loginButton} onClick={cerrar}>
-						Login
+						<FaSignInAlt aria-hidden="true" /> Login
 					</Link>
 				)}
 			</div>

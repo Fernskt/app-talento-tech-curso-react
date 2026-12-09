@@ -56,7 +56,10 @@
  }
 
  .boton {
- 	display: block;
+ 	display: flex;
+ 	justify-content: center;
+ 	align-items: center;
+ 	gap: 0.4rem;
  	align-self: center;
  	margin-top: auto;
  	text-align: center;

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { collection, addDoc, deleteDoc, doc, onSnapshot } from "firebase/firestore";
 import { db } from "../../firebase/config";
+import { FaTrash, FaPlus } from "react-icons/fa";
+import { BotonEliminar } from "../Botones/BotonesAccion";
 import styles from "./GestionCupones.module.css";
 
 const COLECCION_CUPONES = "cupones";
@@ -99,7 +101,7 @@ const GestionCupones = () => {
                     />
                 </div>
                 <button type="submit" className={styles.boton} disabled={enviando}>
-                    {enviando ? "Guardando..." : "Crear cupón"}
+                    <FaPlus aria-hidden="true" /> {enviando ? "Guardando..." : "Crear cupón"}
                 </button>
             </form>
 
@@ -111,9 +113,9 @@ const GestionCupones = () => {
                     <li key={cupon.id} className={styles.item}>
                         <span className={styles.codigo}>{cupon.codigo}</span>
                         <span className={styles.porcentaje}>{cupon.descuento}% de descuento</span>
-                        <button type="button" className={styles.eliminar} onClick={() => handleDelete(cupon.id)}>
-                            Eliminar
-                        </button>
+                        <BotonEliminar type="button" onClick={() => handleDelete(cupon.id)}>
+                            <FaTrash aria-hidden="true" /> Eliminar
+                        </BotonEliminar>
                     </li>
                 ))}
             </ul>
