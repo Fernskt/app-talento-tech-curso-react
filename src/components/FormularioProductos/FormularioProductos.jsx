@@ -1,6 +1,6 @@
 import styles from './FormularioProductos.module.css';
 
-export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen }) {
+export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, enviando = false, inputKey = 0 }) {
     return (
         <form className={styles.formulario} onSubmit={manejarEnvio}>
             <h2 className={styles.titulo}>Agregar Nuevo Producto</h2>
@@ -19,6 +19,20 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                 />
             </div>
 
+            <div className={styles.campo}>
+                <label htmlFor="marca" className={styles.etiqueta}>Marca</label>
+                <input
+                    id="marca"
+                    className={styles.input}
+                    type="text"
+                    placeholder="Ej: Afnan"
+                    name="marca"
+                    value={datosForm.marca}
+                    onChange={manejarCambio}
+                    required
+                />
+            </div>
+
             <div className={styles.fila}>
                 <div className={styles.campo}>
                     <label htmlFor="precio" className={styles.etiqueta}>Precio</label>
@@ -27,7 +41,7 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                         className={styles.input}
                         type="number"
                         min="0"
-                        placeholder="Ej: 95"
+                        placeholder="Ej: 65000"
                         name="precio"
                         value={datosForm.precio}
                         onChange={manejarCambio}
@@ -35,18 +49,18 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                     />
                 </div>
                 <div className={styles.campo}>
-                    <label htmlFor="stock" className={styles.etiqueta}>Stock</label>
-                    <input
-                        id="stock"
+                    <label htmlFor="estado" className={styles.etiqueta}>Estado</label>
+                    <select
+                        id="estado"
                         className={styles.input}
-                        type="number"
-                        min="0"
-                        placeholder="Ej: 5"
-                        name="stock"
-                        value={datosForm.stock}
+                        name="estado"
+                        value={datosForm.estado}
                         onChange={manejarCambio}
-                        required
-                    />
+                    >
+                        <option value="Disponible">Disponible</option>
+                        <option value="Última unidad">Última unidad</option>
+                        <option value="Sin stock">Sin stock</option>
+                    </select>
                 </div>
             </div>
 
@@ -55,6 +69,7 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                 <input
                     id="imagen"
                     className={styles.input}
+                    key={inputKey}
                     type="file"
                     accept="image/*"
                     name="imagen"
@@ -62,7 +77,9 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                 />
             </div>
 
-            <button type="submit" className={styles.boton}>Guardar Producto</button>
+            <button type="submit" className={styles.boton} disabled={enviando}>
+                {enviando ? "Guardando..." : "Guardar Producto"}
+            </button>
         </form>
     );
 }

@@ -43,11 +43,14 @@ const Header = () => {
 						<li>
 							<Link to="/destacados" className={styles.link} onClick={cerrar}>Destacados</Link>
 						</li>
+						<li>
+							<Link to="/admin/cupones" className={styles.link} onClick={cerrar}>Cupones</Link>
+						</li>
 					</ul>
 				</nav>
 
 				<Link to="/alta" className={styles.loginButton} onClick={cerrar}>
-					Alta de Producto
+					Gestión de Productos
 				</Link>
 			</div>
 		</header>
