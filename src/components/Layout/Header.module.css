@@ -33,6 +33,9 @@ header {
 }
 
 .loginButton {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
     order: 3;
     margin-left: 1rem;
     background-color: var(--accent);
