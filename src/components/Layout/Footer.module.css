@@ -1,0 +1,64 @@
+.footer {
+	margin-top: 20px;
+	padding: 1.5rem 1rem;
+	text-align: center;
+	color: #fff;
+	background-color: #000;
+	font-family: Arial, sans-serif;
+}
+
+.equipo {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.25rem;
+	margin: 1.5rem 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tarjeta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	width: 11rem;
+	padding: 1rem;
+	background-color: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 0.75rem;
+}
+
+.foto {
+	width: 4.5rem;
+	height: 4.5rem;
+	margin-bottom: 0.5rem;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 2px solid var(--accent);
+}
+
+.rol {
+	font-size: 0.85rem;
+	color: #cbd5e1;
+}
+
+.linkedin {
+	margin-top: 0.5rem;
+	padding: 0.3rem 0.9rem;
+	color: #fff;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-decoration: none;
+	background-color: #0a66c2;
+	border-radius: 999px;
+}
+
+.linkedin:hover {
+	background-color: #084f97;
+}
+
+.footer h3,
+.footer strong {
+	color: #fff;
+}

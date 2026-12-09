@@ -38,7 +38,7 @@
 	box-sizing: border-box;
 	font: inherit;
 	color: var(--text-h);
-	background-color: #fff;
+	background-color: var(--surface);
 	border: 1px solid var(--accent-border);
 	border-radius: 0.5rem;
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -55,7 +55,7 @@
 	padding: 0.4rem 0.8rem;
 	font: inherit;
 	font-weight: 600;
-	color: var(--text-h);
+	color: var(--on-accent);
 	background-color: var(--accent);
 	border: 0;
 	border-radius: 0.4rem;
@@ -72,7 +72,7 @@
 	padding: 0.85rem 1rem;
 	font: inherit;
 	font-weight: 600;
-	color: var(--text-h);
+	color: var(--on-accent);
 	background-color: var(--accent);
 	border: 0;
 	border-radius: 0.5rem;
@@ -112,4 +112,40 @@
 	.titulo {
 		font-size: 1.25rem;
 	}
+}
+
+.boton:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.cancelar {
+	padding: 0.7rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	color: var(--text-h);
+	background-color: transparent;
+	border: 1px solid var(--accent-border);
+	border-radius: 0.5rem;
+	cursor: pointer;
+}
+
+.cancelar:hover {
+	background-color: var(--accent-bg);
+}
+
+.imagenActual {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--text);
+}
+
+.imagenActual p {
+	margin: 0;
+}
+
+.imagenActual img {
+	height: auto;
+	border-radius: 0.5rem;
 }

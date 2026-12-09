@@ -1,13 +1,15 @@
 .pagina {
 	width: 100%;
-	max-width: 1000px;
+	max-width: 100%;
 	margin: 0 auto;
 	padding: 1rem 2rem 2rem;
 	box-sizing: border-box;
 }
 
 .volver {
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
 	margin-bottom: 1rem;
 	color: var(--accent);
 	text-decoration: none;
@@ -40,7 +42,7 @@
 .imagen {
 	display: block;
 	width: 100%;
-	max-width: 320px;
+	max-width: 420px;
 	height: auto;
 	object-fit: contain;
 	border-radius: 0.5rem;
@@ -133,7 +135,7 @@
 	padding: 0.85rem 1rem;
 	font: inherit;
 	font-weight: 600;
-	color: var(--text-h);
+	color: var(--on-accent);
 	background-color: var(--accent);
 	border: 0;
 	border-radius: 0.5rem;
@@ -161,6 +163,53 @@
 .confirmacion a {
 	font-weight: 600;
 	color: inherit;
+}
+
+.caracteristicas {
+	display: grid;
+	gap: 0.4rem;
+	margin: 0;
+}
+
+.caracteristica {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.5rem;
+}
+
+.caracteristica dt {
+	font-weight: 600;
+	color: var(--text-h);
+}
+
+.caracteristica dt::after {
+	content: ':';
+}
+
+.caracteristica dd {
+	margin: 0;
+	color: var(--text);
+}
+
+.notas {
+	margin: 0;
+	color: var(--text);
+	overflow-wrap: anywhere;
+}
+
+.pie {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin: 0;
+	font-size: 0.85rem;
+	color: var(--text);
+}
+
+.pie a {
+	color: var(--accent);
+	font-weight: 600;
 }
 
 .estado {

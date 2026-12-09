@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import styles from './PaginaInicio.module.css';
 
 const beneficios = [
@@ -10,6 +11,13 @@ const beneficios = [
 const PaginaInicio = () => {
   return (
     <div>
+      <Helmet>
+        <title>TalentoTech Store | Perfumería de calidad</title>
+        <meta
+          name="description"
+          content="Explorá nuestro catálogo de perfumes y encontrá tu fragancia al mejor precio. Envíos a todo el país."
+        />
+      </Helmet>
       <section className={styles.hero}>
         <h1 className={styles.titulo}>Bienvenido a TalentoTech</h1>
         <p className={styles.subtitulo}>

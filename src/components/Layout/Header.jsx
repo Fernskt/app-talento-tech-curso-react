@@ -1,11 +1,21 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import styles from './Header.module.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CartWidget } from '../CartWidget/CartWidget';
+import { FaSignInAlt, FaSignOutAlt } from 'react-icons/fa';
+import { useAuth } from '../../context/useAuth';
 
 const Header = () => {
 	const [abierto, setAbierto] = useState(false);
 	const cerrar = () => setAbierto(false);
+	const { user, logout } = useAuth();
+	const navigate = useNavigate();
+
+	const handleLogout = async () => {
+		cerrar();
+		await logout();
+		navigate('/');
+	};
 
 	return (
 		<header className={styles.header}>
@@ -43,12 +53,33 @@ const Header = () => {
 						<li>
 							<Link to="/destacados" className={styles.link} onClick={cerrar}>Destacados</Link>
 						</li>
+						{user?.rol === 'admin' && (
+							<li>
+								<Link to="/admin/cupones" className={styles.link} onClick={cerrar}>Cupones</Link>
+							</li>
+						)}
+						{user && (
+							<li>
+								<Link to="/perfil" className={styles.link} onClick={cerrar}>Perfil</Link>
+							</li>
+						)}
 					</ul>
 				</nav>
 
-				<Link to="/alta" className={styles.loginButton} onClick={cerrar}>
-					Alta de Producto
-				</Link>
+				{user?.rol === 'admin' && (
+					<Link to="/alta" className={styles.loginButton} onClick={cerrar}>
+						Gestión de Productos
+					</Link>
+				)}
+				{user ? (
+					<button type="button" className={styles.loginButton} onClick={handleLogout}>
+						<FaSignOutAlt aria-hidden="true" /> Cerrar Sesión
+					</button>
+				) : (
+					<Link to="/login" className={styles.loginButton} onClick={cerrar}>
+						<FaSignInAlt aria-hidden="true" /> Login
+					</Link>
+				)}
 			</div>
 		</header>
 	);

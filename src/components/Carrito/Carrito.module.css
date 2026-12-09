@@ -1,6 +1,6 @@
 .carrito {
 	width: 100%;
-	max-width: 1000px;
+	max-width: 100%;
 	margin: 0 auto;
 	padding: 1rem 2rem 2rem;
 	box-sizing: border-box;
@@ -147,7 +147,7 @@
 }
 
 .seguir {
-	color: var(--text-h);
+	color: var(--on-accent);
 	background-color: var(--accent);
 	border: 0;
 }
