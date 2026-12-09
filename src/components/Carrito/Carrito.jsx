@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/useCart";
-import { parsearPrecio } from "../../context/parsearPrecio";
+import { parsearPrecio, formatearPrecio } from "../../context/parsearPrecio";
 import styles from "./Carrito.module.css";
 
 export function Carrito() {
@@ -33,7 +33,7 @@ export function Carrito() {
                                     {item.cantidad} x {item.precio}
                                 </p>
                                 <p className={styles.subtotal}>
-                                    ${(parsearPrecio(item.precio) * item.cantidad).toFixed(2)}
+                                    {formatearPrecio(parsearPrecio(item.precio) * item.cantidad)}
                                 </p>
                             </div>
                             <button
@@ -55,7 +55,7 @@ export function Carrito() {
                     </div>
                     <div className={styles.total}>
                         <span>Total</span>
-                        <span>${totalPrecio.toFixed(2)}</span>
+                        <span>{formatearPrecio(totalPrecio)}</span>
                     </div>
                     <Link to="/productos" className={styles.seguir}>Seguir comprando</Link>
                     <button type="button" className={styles.vaciar} onClick={clearCart}>

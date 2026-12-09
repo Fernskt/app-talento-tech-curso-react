@@ -163,6 +163,53 @@
 	color: inherit;
 }
 
+.caracteristicas {
+	display: grid;
+	gap: 0.4rem;
+	margin: 0;
+}
+
+.caracteristica {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.5rem;
+}
+
+.caracteristica dt {
+	font-weight: 600;
+	color: var(--text-h);
+}
+
+.caracteristica dt::after {
+	content: ':';
+}
+
+.caracteristica dd {
+	margin: 0;
+	color: var(--text);
+}
+
+.notas {
+	margin: 0;
+	color: var(--text);
+	overflow-wrap: anywhere;
+}
+
+.pie {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin: 0;
+	font-size: 0.85rem;
+	color: var(--text);
+}
+
+.pie a {
+	color: var(--accent);
+	font-weight: 600;
+}
+
 .estado {
 	display: flex;
 	flex-direction: column;

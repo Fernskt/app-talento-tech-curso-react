@@ -10,12 +10,12 @@ export function CartProvider({ children }) {
         setCart((prev) => {
             const existente = prev.find((item) => item.id === producto.id);
             if (existente) {
-                const nuevaCantidad = Math.min(existente.cantidad + cantidad, producto.stock);
+                const nuevaCantidad = Math.min(existente.cantidad + cantidad, producto.limiteCompra);
                 return prev.map((item) =>
                     item.id === producto.id ? { ...item, cantidad: nuevaCantidad } : item
                 );
             }
-            return [...prev, { ...producto, cantidad: Math.min(cantidad, producto.stock) }];
+            return [...prev, { ...producto, cantidad: Math.min(cantidad, producto.limiteCompra) }];
         });
     };
 

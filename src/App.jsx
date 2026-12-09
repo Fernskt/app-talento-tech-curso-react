@@ -16,7 +16,7 @@ function App() {
         <Route path="/productos" element={<ItemListContainer
           Mensaje={"Todos los productos"} />} />
         <Route path="/destacados" element={<ItemListContainer
-          Mensaje={"Productos destacados"} />} />
+          Mensaje={"Productos destacados"} soloDestacados />} />
         <Route path="/producto/:id" element={<ItemDetailContainer />} />
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/alta" element={<FormularioContainer />} />
