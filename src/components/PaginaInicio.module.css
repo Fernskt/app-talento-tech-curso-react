@@ -21,37 +21,63 @@
   max-width: 560px;
 }
 
-.acciones {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+.etiqueta {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.botonPrimario,
-.botonSecundario {
+.botonPrimario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   padding: 0.8rem 1.75rem;
-  border-radius: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.botonPrimario {
-  background: var(--accent);
+.botonPrimario:hover {
   color: var(--on-accent);
-}
-
-.botonSecundario {
-  background: transparent;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-}
-
-.botonPrimario:hover,
-.botonSecundario:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 14px var(--accent-border);
+}
+
+.destacados {
+  max-width: 1320px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1rem;
+}
+
+.tituloSeccion {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.bajada {
+  margin-bottom: 1.5rem;
+}
+
+.reintentar {
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
 }
 
 .beneficios {
@@ -123,14 +149,8 @@
     margin-bottom: 1.5rem;
   }
 
-  .acciones {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .botonPrimario,
-  .botonSecundario {
-    text-align: center;
+  .botonPrimario {
+    display: flex;
     padding: 0.75rem 1rem;
   }
 
