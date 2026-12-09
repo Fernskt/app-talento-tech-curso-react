@@ -18,7 +18,7 @@ export function CartWidget() {
                     fontSize: "0.9rem",
                     fontWeight: 700,
                     background: "var(--accent)",
-                    color: "var(--text-h)",
+                    color: "var(--on-accent)",
                     borderRadius: "999px",
                     padding: "0.1rem 0.5rem",
                 }}

@@ -44,7 +44,7 @@
 	box-sizing: border-box;
 	font: inherit;
 	color: var(--text-h);
-	background-color: #fff;
+	background-color: var(--surface);
 	border: 1px solid var(--accent-border);
 	border-radius: 0.5rem;
 }
@@ -59,7 +59,7 @@
 	padding: 0.85rem 1rem;
 	font: inherit;
 	font-weight: 600;
-	color: var(--text-h);
+	color: var(--on-accent);
 	background-color: var(--accent);
 	border: 0;
 	border-radius: 0.5rem;

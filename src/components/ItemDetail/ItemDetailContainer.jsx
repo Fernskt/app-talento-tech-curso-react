@@ -5,6 +5,7 @@ import { FaArrowLeft, FaCartPlus } from "react-icons/fa";
 import { useCart } from "../../context/useCart";
 import { parsearPrecio } from "../../context/parsearPrecio";
 import { useProducto } from "../../hooks/useProducto";
+import { Cargando } from "../Cargando/Cargando";
 import styles from "./ItemDetail.module.css";
 
 const formatearFecha = (fecha) =>
@@ -17,7 +18,7 @@ export function ItemDetailContainer() {
     const [cantidad, setCantidad] = useState(1);
     const [agregado, setAgregado] = useState(false);
 
-    if (cargando) return <p>Cargando producto...</p>;
+    if (cargando) return <Cargando texto="Cargando producto..." />;
     if (error) return <p>Error al cargar el producto.</p>;
     if (!producto) {
         return (
@@ -117,6 +118,7 @@ export function ItemDetailContainer() {
                     <button
                         type="button"
                         className={styles.agregar}
+                        aria-label={`Agregar ${producto.nombre} al carrito`}
                         onClick={handleAgregar}
                         disabled={sinStock || sinPrecio}
                     >

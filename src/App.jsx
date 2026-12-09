@@ -9,7 +9,10 @@ import Perfil from './components/Perfil/Perfil';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { SearchProvider } from './context/SearchProvider';
+import { Cargando } from './components/Cargando/Cargando';
 import PaginaInicio from './components/PaginaInicio';
 
 const Gestion = lazy(() => import('./components/Gestion/Gestion'));
@@ -19,7 +22,7 @@ function App() {
 
   return (
     <SearchProvider>
-    <Suspense fallback={<p>Cargando...</p>}>
+    <Suspense fallback={<Cargando />}>
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<PaginaInicio />} />
@@ -57,6 +60,7 @@ function App() {
         />
       </Route>
     </Routes>
+      <ToastContainer position="bottom-right" autoClose={3000} theme="colored" />
     </Suspense>
     </SearchProvider>
   );

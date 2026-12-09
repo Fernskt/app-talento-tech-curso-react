@@ -40,6 +40,7 @@ export function Carrito() {
                                 type="button"
                                 className={styles.quitar}
                                 onClick={() => removeFromCart(item.id)}
+                                aria-label={`Quitar ${item.nombre} del carrito`}
                             >
                                 Quitar
                             </button>
@@ -58,7 +59,7 @@ export function Carrito() {
                         <span>{formatearPrecio(totalPrecio)}</span>
                     </div>
                     <Link to="/productos" className={styles.seguir}>Seguir comprando</Link>
-                    <button type="button" className={styles.vaciar} onClick={clearCart}>
+                    <button type="button" className={styles.vaciar} onClick={clearCart} aria-label="Vaciar el carrito">
                         Vaciar carrito
                     </button>
                 </aside>

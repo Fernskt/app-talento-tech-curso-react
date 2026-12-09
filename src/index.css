@@ -1,10 +1,18 @@
 :root {
-  --text: #6b6375;
+  --text: #374151;
   --text-h: #08060d;
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent: #4f137d;
+  --on-accent: #ffffff;
+  --surface: #ffffff;
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--border);
+  --bs-secondary-bg: var(--code-bg);
+  --bs-tertiary-bg: var(--code-bg);
+  --bs-emphasis-color: var(--text-h);
   --accent-hover: #44106b;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
@@ -33,12 +41,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
+    --text: #d1d5db;
     --text-h: #f3f4f6;
     --bg: #16171d;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent: #8498fc;
+    --on-accent: #0b0d1a;
+    --surface: #1f2028;
     --accent-hover: #698de0;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
@@ -54,14 +64,49 @@
 
 body {
   margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+}
+
+.form-control,
+.form-control:focus,
+.input-group-text {
+  color: var(--text-h);
+  background-color: var(--surface);
+  border-color: var(--accent-border);
+}
+
+.form-control::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.alert-light {
+  color: var(--text);
+  background-color: var(--code-bg);
+  border-color: var(--border);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--text-h);
+  --bs-btn-bg: var(--code-bg);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-hover);
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
+  padding-inline: clamp(0.5rem, 1.5vw, 1.25rem);
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -69,7 +114,8 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
@@ -110,4 +156,26 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+.modal-content {
+  color: var(--text);
+  background-color: var(--bg);
+  border-color: var(--border);
+  text-align: left;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--border);
+}
+
+.btn-close {
+  filter: var(--close-filter, none);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-close {
+    --close-filter: invert(1) grayscale(100%) brightness(200%);
+  }
 }

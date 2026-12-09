@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { obtenerPaginaProductos } from "../firebase/productos";
+import { obtenerPaginaProductos, TAMANIO_PAGINA } from "../firebase/productos";
 
 const estadoInicial = (clave) => ({
     clave,
@@ -66,7 +66,15 @@ export function useProductosPaginados({ soloDestacados = false } = {}) {
         pedirPagina(cursor);
     }, [clave, cursor, hayMas, pedirPagina]);
 
+    const reiniciar = useCallback(() => {
+        generacionRef.current += 1;
+        enCursoRef.current = false;
+        setEstado(estadoInicial(clave));
+        pedirPagina(null);
+    }, [clave, pedirPagina]);
+
     return {
+        reiniciar,
         productos: vigente.productos,
         cargando: vigente.cargando,
         error: vigente.error,
@@ -74,3 +82,5 @@ export function useProductosPaginados({ soloDestacados = false } = {}) {
         cargarMas,
     };
 }
+
+export { TAMANIO_PAGINA };

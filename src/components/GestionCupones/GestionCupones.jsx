@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { collection, addDoc, deleteDoc, doc, onSnapshot } from "firebase/firestore";
 import { db } from "../../firebase/config";
+import { toast } from "react-toastify";
+import { ModalConfirmacion } from "../ModalConfirmacion/ModalConfirmacion";
+import { Cargando } from "../Cargando/Cargando";
 import { FaTrash, FaPlus } from "react-icons/fa";
 import { BotonEliminar } from "../Botones/BotonesAccion";
 import styles from "./GestionCupones.module.css";
@@ -13,6 +16,7 @@ const GestionCupones = () => {
     const [codigo, setCodigo] = useState("");
     const [descuento, setDescuento] = useState("");
     const [enviando, setEnviando] = useState(false);
+    const [cuponAEliminar, setCuponAEliminar] = useState(null);
 
     useEffect(() => {
         return onSnapshot(
@@ -34,38 +38,41 @@ const GestionCupones = () => {
         const porcentaje = Number(descuento);
 
         if (!codigoLimpio) {
-            alert("Ingresá un código para el cupón.");
+            toast.warning("Ingresá un código para el cupón.");
             return;
         }
         if (!Number.isFinite(porcentaje) || porcentaje <= 0 || porcentaje > 100) {
-            alert("El descuento debe ser un porcentaje entre 1 y 100.");
+            toast.warning("El descuento debe ser un porcentaje entre 1 y 100.");
             return;
         }
         if (cupones.some((c) => c.codigo === codigoLimpio)) {
-            alert("Ya existe un cupón con ese código.");
+            toast.warning("Ya existe un cupón con ese código.");
             return;
         }
 
         setEnviando(true);
         try {
             await addDoc(collection(db, COLECCION_CUPONES), { codigo: codigoLimpio, descuento: porcentaje });
+            toast.success("Cupón creado.");
             setCodigo("");
             setDescuento("");
         } catch (error) {
             console.error(error);
-            alert("No se pudo crear el cupón.");
+            toast.error("No se pudo crear el cupón.");
         } finally {
             setEnviando(false);
         }
     };
 
-    const handleDelete = async (id) => {
-        if (!window.confirm("¿Está seguro de que desea eliminar este cupón?")) return;
+    const confirmarEliminacion = async () => {
+        const { id } = cuponAEliminar;
+        setCuponAEliminar(null);
         try {
             await deleteDoc(doc(db, COLECCION_CUPONES, id));
+            toast.success("Cupón eliminado.");
         } catch (error) {
             console.error(error);
-            alert("No se pudo eliminar el cupón.");
+            toast.error("No se pudo eliminar el cupón.");
         }
     };
 
@@ -106,19 +113,26 @@ const GestionCupones = () => {
             </form>
 
             <h3>Cupones ({cupones.length})</h3>
-            {cargando && <p>Cargando cupones...</p>}
+            {cargando && <Cargando alto="20vh" texto="Cargando cupones..." />}
             {!cargando && cupones.length === 0 && <p>Todavía no hay cupones.</p>}
             <ul className={styles.lista}>
                 {cupones.map((cupon) => (
                     <li key={cupon.id} className={styles.item}>
                         <span className={styles.codigo}>{cupon.codigo}</span>
                         <span className={styles.porcentaje}>{cupon.descuento}% de descuento</span>
-                        <BotonEliminar type="button" onClick={() => handleDelete(cupon.id)}>
+                        <BotonEliminar type="button" onClick={() => setCuponAEliminar(cupon)}>
                             <FaTrash aria-hidden="true" /> Eliminar
                         </BotonEliminar>
                     </li>
                 ))}
             </ul>
+            <ModalConfirmacion
+                show={!!cuponAEliminar}
+                titulo="Eliminar cupón"
+                mensaje={`¿Está seguro de que desea eliminar el cupón "${cuponAEliminar?.codigo ?? ''}"?`}
+                onConfirmar={confirmarEliminacion}
+                onCancelar={() => setCuponAEliminar(null)}
+            />
         </section>
     );
 };

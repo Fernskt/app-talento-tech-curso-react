@@ -1,6 +1,6 @@
 .gestion {
 	width: 100%;
-	max-width: 900px;
+	max-width: 100%;
 	margin: 0 auto;
 	padding: 1rem 2rem 2rem;
 	box-sizing: border-box;
@@ -23,16 +23,6 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-}
-
-.item {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-	padding: 0.75rem 1rem;
-	background-color: var(--accent-bg);
-	border: 1px solid var(--accent-border);
-	border-radius: 0.75rem;
 }
 
 .imagen {
@@ -60,44 +50,10 @@
 	color: var(--text);
 }
 
-.eliminar {
-	padding: 0.5rem 1rem;
-	font: inherit;
-	font-weight: 600;
-	color: #b91c1c;
-	background-color: #fee2e2;
-	border: 0;
-	border-radius: 0.5rem;
-	cursor: pointer;
-}
-
-.eliminar:hover {
-	background-color: #fecaca;
-}
-
 @media (max-width: 480px) {
 	.gestion {
 		padding: 1rem;
 	}
-
-	.item {
-		flex-wrap: wrap;
-	}
-}
-
-.editar {
-	padding: 0.5rem 1rem;
-	font: inherit;
-	font-weight: 600;
-	color: var(--text-h);
-	background-color: var(--accent);
-	border: 0;
-	border-radius: 0.5rem;
-	cursor: pointer;
-}
-
-.editar:hover {
-	background-color: var(--accent-hover);
 }
 
 .editando {

@@ -57,3 +57,8 @@
 .linkedin:hover {
 	background-color: #084f97;
 }
+
+.footer h3,
+.footer strong {
+	color: #fff;
+}

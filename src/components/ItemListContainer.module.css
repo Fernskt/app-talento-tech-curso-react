@@ -1,6 +1,6 @@
 .seccion {
 	width: 100%;
-	max-width: 1200px;
+	max-width: 100%;
 	margin: 0 auto;
 	padding: 1rem 2rem;
 	box-sizing: border-box;
@@ -27,7 +27,7 @@
 	padding: 0.5rem 1rem;
 	font: inherit;
 	font-weight: 600;
-	color: var(--text-h);
+	color: var(--on-accent);
 	background-color: var(--accent);
 	border: 0;
 	border-radius: 0.5rem;
@@ -48,4 +48,18 @@
 	.titulo {
 		font-size: 1.35rem;
 	}
+}
+
+.cargarMas {
+	--bs-btn-color: var(--on-accent);
+	--bs-btn-bg: var(--accent);
+	--bs-btn-border-color: var(--accent);
+	--bs-btn-hover-color: var(--on-accent);
+	--bs-btn-hover-bg: var(--accent-hover);
+	--bs-btn-hover-border-color: var(--accent-hover);
+	--bs-btn-active-color: var(--on-accent);
+	--bs-btn-active-bg: var(--accent-hover);
+	--bs-btn-disabled-color: var(--on-accent);
+	--bs-btn-disabled-bg: var(--accent);
+	--bs-btn-disabled-border-color: var(--accent);
 }

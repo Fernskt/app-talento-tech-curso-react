@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { collection, addDoc, updateDoc, doc, serverTimestamp } from "firebase/firestore";
+import { toast } from "react-toastify";
 import { db } from "../firebase/config";
 import { COLECCION_PRODUCTOS } from "../firebase/productos";
 import { formatearPrecio, parsearPrecio } from "../context/parsearPrecio";
@@ -62,11 +63,11 @@ export function FormularioContainer({ productoAEditar, onGuardado, onCancelar })
 
         const precio = Number(datosForm.precio);
         if (datosForm.nombre.trim() === "" || !Number.isFinite(precio) || precio <= 0) {
-            alert("Por favor, complete el nombre y asegúrese de que el precio sea un número mayor a cero.");
+            toast.warning("Por favor, complete el nombre y asegúrese de que el precio sea un número mayor a cero.");
             return;
         }
         if (!productoAEditar && !imagenFile) {
-            alert("Por favor, selecciona una imagen antes de enviar el formulario.");
+            toast.warning("Por favor, selecciona una imagen antes de enviar el formulario.");
             return;
         }
 
@@ -87,7 +88,7 @@ export function FormularioContainer({ productoAEditar, onGuardado, onCancelar })
 
             if (productoAEditar) {
                 await updateDoc(doc(db, COLECCION_PRODUCTOS, productoAEditar.id), datos);
-                alert("Producto actualizado con éxito.");
+                toast.success("Producto actualizado con éxito.");
                 onGuardado?.(productoAEditar.id, "edicion");
             } else {
                 const ref = await addDoc(collection(db, COLECCION_PRODUCTOS), {
@@ -97,7 +98,7 @@ export function FormularioContainer({ productoAEditar, onGuardado, onCancelar })
                     featured: false,
                     created_at: serverTimestamp(),
                 });
-                alert("Producto guardado con éxito.");
+                toast.success("Producto guardado con éxito.");
                 setDatosForm(estadoInicial);
                 setImagenFile(null);
                 setInputKey((k) => k + 1);
@@ -105,7 +106,7 @@ export function FormularioContainer({ productoAEditar, onGuardado, onCancelar })
             }
         } catch (error) {
             console.error("Error en el proceso de envío:", error);
-            alert("Hubo un error al guardar el producto. Por favor, intentá de nuevo.");
+            toast.error("Hubo un error al guardar el producto. Por favor, intentá de nuevo.");
         } finally {
             setEnviando(false);
         }

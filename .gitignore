@@ -25,3 +25,4 @@ dist-ssr
 
 # Credenciales de Firebase Admin (nunca subir)
 serviceAccountKey.json
+.env

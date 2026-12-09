@@ -24,7 +24,7 @@ const Item = ({ id, imagen, nombre, marca, precio, estado, limiteCompra }) => {
 				{marca && <Card.Subtitle className={styles.descripcion}>{marca}</Card.Subtitle>}
 				<Card.Text className={styles.precio}>{precio}</Card.Text>
 				<Card.Text>{limiteCompra > 0 ? estado : "Sin stock"}</Card.Text>
-				<Button as={Link} to={`/producto/${id}`} className={styles.boton}>
+				<Button as={Link} to={`/producto/${id}`} className={styles.boton} aria-label={`Ver detalle de ${nombre}`}>
 					<FaEye aria-hidden="true" /> Ver detalle
 				</Button>
 			</Card.Body>

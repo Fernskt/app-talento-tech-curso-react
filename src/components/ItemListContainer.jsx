@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useRef } from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import { Container, Row, Col, Button, Spinner, Alert } from "react-bootstrap";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { Cargando } from "./Cargando/Cargando";
 import { Helmet } from "react-helmet-async";
 import Item from "./Item/Item";
 import { Buscador } from "./Buscador/Buscador";
 import styles from './ItemListContainer.module.css';
-import { useProductosPaginados } from "../hooks/useProductosPaginados";
+import { useProductosPaginados, TAMANIO_PAGINA } from "../hooks/useProductosPaginados";
 import { useSearch } from "../context/useSearch";
 
 const normalizar = (texto) =>
     String(texto ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export function ItemListContainer({ Mensaje, soloDestacados = false }) {
-    const { productos, cargando, error, hayMas, cargarMas } = useProductosPaginados({ soloDestacados });
+    const { productos, cargando, error, hayMas, cargarMas, reiniciar } = useProductosPaginados({ soloDestacados });
     const { busqueda } = useSearch();
     const centinelaRef = useRef(null);
 
@@ -44,7 +46,12 @@ export function ItemListContainer({ Mensaje, soloDestacados = false }) {
         return () => observer.disconnect();
     }, [cargando, error, hayMas, cargarMas, productosFiltrados.length]);
 
-    if (cargando && productos.length === 0) return <p>Cargando productos...</p>;
+    const verMenos = () => {
+        window.scrollTo(0, 0);
+        reiniciar();
+    };
+
+    if (cargando && productos.length === 0) return <Cargando texto="Cargando productos..." />;
     if (error && productos.length === 0) {
         return (
             <div className={styles.estado}>
@@ -90,14 +97,27 @@ export function ItemListContainer({ Mensaje, soloDestacados = false }) {
             </Row>
 
             <div ref={centinelaRef} className={styles.estado} aria-live="polite">
-                {cargando && <p>Cargando más productos...</p>}
                 {error && (
                     <>
                         <p>No se pudieron cargar más productos.</p>
                         <button type="button" className={styles.reintentar} onClick={cargarMas}>Reintentar</button>
                     </>
                 )}
-                {!cargando && !error && !hayMas && productosFiltrados.length > 0 && <p>Ya viste todos los productos.</p>}
+                <div className="d-flex flex-wrap justify-content-center gap-2">
+                    {!buscando && productos.length > TAMANIO_PAGINA && (
+                        <Button variant="secondary" size="lg" onClick={verMenos} aria-label="Ver menos productos y volver al inicio">
+                            <FaChevronUp aria-hidden="true" /> Ver menos
+                        </Button>
+                    )}
+                    {hayMas && !error && (
+                        <Button size="lg" className={styles.cargarMas} onClick={cargarMas} disabled={cargando} aria-label="Cargar más productos">
+                            {cargando ? <Spinner as="span" animation="border" size="sm" role="status" aria-label="Cargando más productos" /> : <><FaChevronDown aria-hidden="true" /> Cargar más</>}
+                        </Button>
+                    )}
+                </div>
+                {!hayMas && !cargando && !error && productos.length > TAMANIO_PAGINA && (
+                    <Alert variant="light" className="m-0">No hay más productos para mostrar.</Alert>
+                )}
             </div>
         </Container>
     );

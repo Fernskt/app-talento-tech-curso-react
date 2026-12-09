@@ -38,7 +38,7 @@
 
  .titulo {
  	margin: 0;
- 	color: #1f2937;
+ 	color: var(--text-h);
  	font-size: 1.25rem;
  }
 
@@ -56,6 +56,13 @@
  }
 
  .boton {
+ 	--bs-btn-color: var(--on-accent);
+ 	--bs-btn-hover-color: var(--on-accent);
+ 	--bs-btn-active-color: var(--on-accent);
+ 	--bs-btn-active-bg: var(--accent-hover);
+ 	--bs-btn-active-border-color: transparent;
+ 	--bs-btn-border-color: transparent;
+ 	--bs-btn-hover-border-color: transparent;
  	display: flex;
  	justify-content: center;
  	align-items: center;
@@ -67,7 +74,7 @@
  	width: 100%;
  	box-sizing: border-box;
  	padding: 0.7rem 1rem;
- 	color: var(--text-h);
+ 	color: var(--on-accent);
  	font: inherit;
  	font-weight: 600;
  	background-color: var(--accent);
@@ -100,6 +107,7 @@
 
  .boton:hover {
  	background-color: var(--accent-hover);
+ 	color: var(--on-accent);
  }
 
  .boton:focus-visible {
