@@ -53,7 +53,7 @@ export function ItemDetailContainer() {
     return (
         <section className={styles.pagina}>
             <Helmet>
-                <title>{`TalentoTech | ${producto.nombre}`}</title>
+                <title>{`Tech Fragancias | ${producto.nombre}`}</title>
                 <meta
                     name="description"
                     content={`Detalles y precio del producto ${producto.nombre}${producto.marca ? ` de ${producto.marca}` : ""}. ${producto.precio}.`}

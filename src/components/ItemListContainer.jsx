@@ -64,10 +64,10 @@ export function ItemListContainer({ Mensaje, soloDestacados = false }) {
     return (
         <Container className={styles.seccion}>
             <Helmet>
-                <title>{`TalentoTech | ${Mensaje}`}</title>
+                <title>{`Tech Fragancias | ${Mensaje}`}</title>
                 <meta
                     name="description"
-                    content={`${Mensaje} de TalentoTech Store: perfumería de calidad con envíos a todo el país.`}
+                    content={`${Mensaje} de Tech Fragancias: perfumería de calidad con envíos a todo el país.`}
                 />
             </Helmet>
 

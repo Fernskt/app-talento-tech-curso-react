@@ -18,9 +18,9 @@ function Footer() {
 
     return (
         <footer className={styles.footer}>
-            <h3>TalentoTech Store</h3>
+            <h3>Tech Fragancias</h3>
             <p>Perfumería de calidad · Buenos Aires, Argentina</p>
-            <p>contacto@talentotech.com · +54 11 5555-5555</p>
+            <p>contacto@techfragancias.com · +54 11 5555-5555</p>
 
             {equipo.length > 0 && (
                 <ul className={styles.equipo} aria-label="Equipo">
@@ -42,7 +42,7 @@ function Footer() {
                 </ul>
             )}
 
-            <p>&copy; {new Date().getFullYear()} - TalentoTech Store</p>
+            <p>&copy; {new Date().getFullYear()} - Tech Fragancias</p>
         </footer>
     );
 }

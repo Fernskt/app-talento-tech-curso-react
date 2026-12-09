@@ -1,4 +1,4 @@
-# TalentoTech Store
+# Tech Fragancias
 
 E-commerce de perfumería construido con React y Firebase como proyecto final del curso React JS de Talento Tech.
 

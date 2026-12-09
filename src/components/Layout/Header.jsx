@@ -20,7 +20,7 @@ const Header = () => {
 	return (
 		<header className={styles.header}>
 			<Link to="/" className={styles.logo} aria-label="Ir al inicio" onClick={cerrar}>
-				TalentoTech
+				Tech Fragancias
 			</Link>
 
 			<div className={styles.carrito}>
